@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B0D10" />
+    <title>Trade Market</title>
+    <meta name="description" content="Dynasty fantasy football trade values on a 0 to 9,999 scale, worked out from real Sleeper league trades. Rankings, a trade calculator, price charts, and your own Sleeper teams valued." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Trade Market" />
+    <meta property="og:title" content="Trade Market: dynasty trade values from real trades" />
+    <meta property="og:description" content="Dynasty fantasy football trade values on a 0 to 9,999 scale, worked out from real Sleeper league trades. Rankings, a trade calculator, price charts, and your own Sleeper teams valued." />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0D10'/%3E%3Cpath d='M12 44l12-14 10 8 18-22' fill='none' stroke='%23FFB000' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./app/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Trade Market" />
+    <meta name="claude:search" content="A dynasty fantasy football trade market tracker. It ranks players and rookie draft picks by a 0 to 9,999 value computed from real Sleeper league trades, for 1QB and superflex leagues, with and without TE premium. Each player has a value-over-time chart and a list of recent trades. Similar to a dynasty trade value chart or trade calculator rankings." />
+    <!-- The visitor's chosen theme (its styles, fonts and colours) is loaded by src/main.jsx.
+         Until it arrives the page is a plain screen in that theme's page colour, light or dark, so no
+         other theme ever flashes up. The light-or-dark rules are the ones in main.jsx: TMX is dark
+         unless set to light, Gameday follows the device, Card Show takes its own setting or else the
+         device. main.jsx removes the boot style once the theme is in. -->
+    <script>
+      (function () {
+        function saved(key) { try { return localStorage.getItem(key) } catch (e) { return null } }
+        var dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        var skin = saved('skin'), card = saved('cardTheme'), colour
+        if (skin === 'gameday') colour = dark ? '#060A16' : '#E6EAF2'
+        else if (skin === 'cardshow') colour = card === 'dark' || (card !== 'light' && dark) ? '#121124' : '#F2EBDD'
+        else colour = saved('tmxTheme') === 'light' ? '#E9E6DD' : '#07090C'
+        document.documentElement.style.setProperty('--boot', colour)
+        var bar = document.querySelector('meta[name="theme-color"]')
+        if (bar) bar.setAttribute('content', colour)
+        // If the site's first script never arrives there is nothing else to say so, and the page would stay
+        // blank. (Once it has run, main.jsx shows the same message itself.)
+        window.addEventListener('error', function (e) {
+          var root = document.getElementById('root')
+          if (!e.target || e.target.tagName !== 'SCRIPT' || !root || root.firstChild) return
+          var text = /^#E|^#F/.test(colour) ? '#14171A' : '#F3F0FF'
+          root.innerHTML = '<div style="padding: 30vh 24px 0; text-align: center; font: 16px/1.5 system-ui, sans-serif; color: ' + text + '">'
+            + '<p style="margin: 0 0 8px; font-size: 20px; font-weight: 600">Trade Market</p>'
+            + '<p style="margin: 0 0 16px">The site didn\'t finish loading. Check your connection and reload.</p>'
+            + '<button type="button" onclick="location.reload()" style="font: inherit; font-weight: 600; min-height: 44px; padding: 10px 18px; color: inherit; background: none; border: 2px solid; border-radius: 6px; cursor: pointer">Reload</button></div>'
+        }, true)
+      })()
+    </script>
+    <style id="boot">html{background:#0b0d10;background:var(--boot,#0b0d10)}</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script type="module" crossorigin src="./assets/index-DDbu14Lb.js"></script>
+    <script>(function(){var m={"cardshow":{"js":["assets/cardshow-BxpohxkZ.js","assets/Welcome-C5KpdWIn.js","assets/Tip-nVKz7nVB.js"],"css":["assets/cardshow-Cr2_9M1d.css","assets/Welcome-Bt6rF0mV.css"],"fonts":"https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700;800&display=swap"},"gameday":{"js":["assets/gameday-Bz2zOkql.js","assets/Welcome-C5KpdWIn.js","assets/Tip-nVKz7nVB.js"],"css":["assets/gameday-Dmxz6W5a.css","assets/Welcome-Bt6rF0mV.css"],"fonts":"https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap"},"tmx":{"js":["assets/tmx-CBBn4mmT.js","assets/Welcome-C5KpdWIn.js"],"css":["assets/tmx-C_oIivAG.css","assets/Welcome-Bt6rF0mV.css"],"fonts":"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"}},s;try{s=localStorage.getItem('skin')}catch(e){}var t=m[s]||m.tmx;if(!t)return;function add(rel,href,as,cors){var l=document.createElement('link');l.rel=rel;l.href=href;if(as)l.as=as;if(cors)l.crossOrigin='';document.head.appendChild(l)}t.js.forEach(function(f){add('modulepreload','./'+f)});t.css.forEach(function(f){add('preload','./'+f,'style',1)});add('preload',t.fonts,'style',1)})()</script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript><div style="font: 16px/1.5 system-ui, sans-serif; color: #E8EAED; background: #0B0D10; padding: 24px; max-width: 760px; margin: 0 auto;">
+<style>noscript a { color: #FFB000; } noscript td, noscript th { padding: 2px 12px 2px 0; text-align: left; }</style>
+<h1>Trade Market: dynasty fantasy football trade values</h1>
+<p>Trade values for dynasty fantasy football players and rookie draft picks on a 0 to 9,999 scale, worked out from real trades in Sleeper leagues and updated daily. The site has rankings split into tiers, a trade calculator, a value-over-time chart and recent trades for every player and pick, a market page, and values for your own Sleeper teams. It covers Superflex and 1QB leagues, with and without TE premium, all on PPR scoring.</p>
+<h2>Top 150 Superflex values as of Dec 25, 2026</h2>
+<table><thead><tr><th>Rank</th><th>Player or pick</th><th>Position</th><th>Team</th><th>Value</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="p/9221/">Jahmyr Gibbs</a></td><td>RB1</td><td>DET</td><td>9,667</td></tr>
+<tr><td>2</td><td><a href="p/9488/">Jaxon Smith-Njigba</a></td><td>WR1</td><td>SEA</td><td>8,636</td></tr>
+<tr><td>3</td><td><a href="p/9509/">Bijan Robinson</a></td><td>RB2</td><td>ATL</td><td>8,293</td></tr>
+<tr><td>4</td><td><a href="p/7564/">Ja&#x27;Marr Chase</a></td><td>WR2</td><td>CIN</td><td>8,084</td></tr>
+<tr><td>5</td><td><a href="p/4984/">Josh Allen</a></td><td>QB1</td><td>BUF</td><td>8,001</td></tr>
+<tr><td>6</td><td><a href="p/6786/">CeeDee Lamb</a></td><td>WR3</td><td>DAL</td><td>6,959</td></tr>
+<tr><td>7</td><td><a href="p/6770/">Joe Burrow</a></td><td>QB2</td><td>CIN</td><td>6,952</td></tr>
+<tr><td>8</td><td><a href="p/8130/">Trey McBride</a></td><td>TE1</td><td>ARI</td><td>6,881</td></tr>
+<tr><td>9</td><td><a href="p/11604/">Brock Bowers</a></td><td>TE2</td><td>LV</td><td>6,841</td></tr>
+<tr><td>10</td><td><a href="p/7547/">Amon-Ra St. Brown</a></td><td>WR4</td><td>DET</td><td>6,648</td></tr>
+<tr><td>11</td><td><a href="p/9493/">Puka Nacua</a></td><td>WR5</td><td>LAR</td><td>6,384</td></tr>
+<tr><td>12</td><td><a href="p/8151/">Kenneth Walker III</a></td><td>RB3</td><td>KC</td><td>6,373</td></tr>
+<tr><td>13</td><td><a href="p/11632/">Malik Nabers</a></td><td>WR6</td><td>NYG</td><td>6,270</td></tr>
+<tr><td>14</td><td><a href="p/11564/">Drake Maye</a></td><td>QB3</td><td>NE</td><td>6,133</td></tr>
+<tr><td>15</td><td><a href="p/6794/">Justin Jefferson</a></td><td>WR7</td><td>MIN</td><td>5,995</td></tr>
+<tr><td>16</td><td><a href="p/7523/">Trevor Lawrence</a></td><td>QB4</td><td>JAX</td><td>5,994</td></tr>
+<tr><td>17</td><td><a href="p/4046/">Patrick Mahomes</a></td><td>QB5</td><td>KC</td><td>5,880</td></tr>
+<tr><td>18</td><td><a href="p/11566/">Jayden Daniels</a></td><td>QB6</td><td>WAS</td><td>5,827</td></tr>
+<tr><td>19</td><td><a href="p/8183/">Brock Purdy</a></td><td>QB7</td><td>SF</td><td>5,769</td></tr>
+<tr><td>20</td><td><a href="p/11560/">Caleb Williams</a></td><td>QB8</td><td>CHI</td><td>5,740</td></tr>
+<tr><td>21</td><td><a href="p/8138/">James Cook III</a></td><td>RB4</td><td>BUF</td><td>5,725</td></tr>
+<tr><td>22</td><td><a href="p/4881/">Lamar Jackson</a></td><td>QB9</td><td>BAL</td><td>5,486</td></tr>
+<tr><td>23</td><td><a href="p/13287/">Jeremiyah Love</a></td><td>RB5</td><td>ARI</td><td>5,387</td></tr>
+<tr><td>24</td><td><a href="p/12501/">Matthew Golden</a></td><td>WR8</td><td>GB</td><td>5,255</td></tr>
+<tr><td>25</td><td><a href="p/8112/">Drake London</a></td><td>WR9</td><td>ATL</td><td>5,245</td></tr>
+<tr><td>26</td><td><a href="p/6813/">Jonathan Taylor</a></td><td>RB6</td><td>IND</td><td>5,240</td></tr>
+<tr><td>27</td><td><a href="p/9758/">C.J. Stroud</a></td><td>QB10</td><td>HOU</td><td>5,229</td></tr>
+<tr><td>28</td><td><a href="p/12526/">Tetairoa McMillan</a></td><td>WR10</td><td>CAR</td><td>5,199</td></tr>
+<tr><td>29</td><td><a href="p/8144/">Chris Olave</a></td><td>WR11</td><td>NO</td><td>5,144</td></tr>
+<tr><td>30</td><td><a href="p/6804/">Jordan Love</a></td><td>QB11</td><td>GB</td><td>5,059</td></tr>
+<tr><td>31</td><td><a href="p/12527/">Ashton Jeanty</a></td><td>RB7</td><td>LV</td><td>5,019</td></tr>
+<tr><td>32</td><td><a href="p/12519/">Luther Burden III</a></td><td>WR12</td><td>CHI</td><td>4,991</td></tr>
+<tr><td>33</td><td><a href="p/6801/">Tee Higgins</a></td><td>WR13</td><td>CIN</td><td>4,951</td></tr>
+<tr><td>34</td><td><a href="p/7569/">Nico Collins</a></td><td>WR14</td><td>HOU</td><td>4,911</td></tr>
+<tr><td>35</td><td><a href="p/9487/">Parker Washington</a></td><td>WR15</td><td>JAX</td><td>4,890</td></tr>
+<tr><td>36</td><td><a href="p/8137/">George Pickens</a></td><td>WR16</td><td>DAL</td><td>4,843</td></tr>
+<tr><td>37</td><td><a href="p/8146/">Garrett Wilson</a></td><td>WR17</td><td>NYJ</td><td>4,838</td></tr>
+<tr><td>38</td><td><a href="p/9997/">Zay Flowers</a></td><td>WR18</td><td>BAL</td><td>4,794</td></tr>
+<tr><td>39</td><td><a href="p/4034/">Christian McCaffrey</a></td><td>RB8</td><td>SF</td><td>4,782</td></tr>
+<tr><td>40</td><td><a href="p/3163/">Jared Goff</a></td><td>QB12</td><td>DET</td><td>4,722</td></tr>
+<tr><td>41</td><td><a href="p/11563/">Bo Nix</a></td><td>QB13</td><td>DEN</td><td>4,689</td></tr>
+<tr><td>42</td><td><a href="p/pick-2027-1-early/">2027 Early 1st</a></td><td>Pick</td><td></td><td>4,679</td></tr>
+<tr><td>43</td><td><a href="p/12517/">Colston Loveland</a></td><td>TE3</td><td>CHI</td><td>4,614</td></tr>
+<tr><td>44</td><td><a href="p/7588/">Javonte Williams</a></td><td>RB9</td><td>DAL</td><td>4,607</td></tr>
+<tr><td>45</td><td><a href="p/13279/">Carnell Tate</a></td><td>WR19</td><td>TEN</td><td>4,588</td></tr>
+<tr><td>46</td><td><a href="p/6904/">Jalen Hurts</a></td><td>QB14</td><td>PHI</td><td>4,554</td></tr>
+<tr><td>47</td><td><a href="p/9228/">Bryce Young</a></td><td>QB15</td><td>CAR</td><td>4,533</td></tr>
+<tr><td>48</td><td><a href="p/8167/">Christian Watson</a></td><td>WR20</td><td>GB</td><td>4,508</td></tr>
+<tr><td>49</td><td><a href="p/9226/">De&#x27;Von Achane</a></td><td>RB10</td><td>MIA</td><td>4,504</td></tr>
+<tr><td>50</td><td><a href="p/11584/">Bucky Irving</a></td><td>RB11</td><td>TB</td><td>4,452</td></tr>
+<tr><td>51</td><td><a href="p/pick-2027-1-mid/">2027 Mid 1st</a></td><td>Pick</td><td></td><td>4,451</td></tr>
+<tr><td>52</td><td><a href="p/12518/">Tyler Warren</a></td><td>TE4</td><td>IND</td><td>4,407</td></tr>
+<tr><td>53</td><td><a href="p/13281/">Jordyn Tyson</a></td><td>WR21</td><td>NO</td><td>4,349</td></tr>
+<tr><td>54</td><td><a href="p/12508/">Jaxson Dart</a></td><td>QB16</td><td>NYG</td><td>4,345</td></tr>
+<tr><td>55</td><td><a href="p/12506/">Harold Fannin Jr.</a></td><td>TE5</td><td>CLE</td><td>4,324</td></tr>
+<tr><td>56</td><td><a href="p/3294/">Dak Prescott</a></td><td>QB17</td><td>DAL</td><td>4,322</td></tr>
+<tr><td>57</td><td><a href="p/12522/">Cam Ward</a></td><td>QB18</td><td>TEN</td><td>4,307</td></tr>
+<tr><td>58</td><td><a href="p/12490/">Bhayshul Tuten</a></td><td>RB12</td><td>JAX</td><td>4,279</td></tr>
+<tr><td>59</td><td><a href="p/13345/">Jonah Coleman</a></td><td>RB13</td><td>DEN</td><td>4,243</td></tr>
+<tr><td>60</td><td><a href="p/pick-2027-1-late/">2027 Late 1st</a></td><td>Pick</td><td></td><td>4,133</td></tr>
+<tr><td>61</td><td><a href="p/7594/">Chuba Hubbard</a></td><td>RB14</td><td>CAR</td><td>4,131</td></tr>
+<tr><td>62</td><td><a href="p/8150/">Kyren Williams</a></td><td>RB15</td><td>LAR</td><td>4,116</td></tr>
+<tr><td>63</td><td><a href="p/6797/">Justin Herbert</a></td><td>QB19</td><td>LAC</td><td>4,092</td></tr>
+<tr><td>64</td><td><a href="p/12545/">Tyler Shough</a></td><td>QB20</td><td>NO</td><td>4,079</td></tr>
+<tr><td>65</td><td><a href="p/7525/">DeVonta Smith</a></td><td>WR22</td><td>PHI</td><td>4,079</td></tr>
+<tr><td>66</td><td><a href="p/12481/">Cam Skattebo</a></td><td>RB16</td><td>NYG</td><td>4,071</td></tr>
+<tr><td>67</td><td><a href="p/12507/">Omarion Hampton</a></td><td>RB17</td><td>LAC</td><td>4,069</td></tr>
+<tr><td>68</td><td><a href="p/13269/">Fernando Mendoza</a></td><td>QB21</td><td>LV</td><td>4,030</td></tr>
+<tr><td>69</td><td><a href="p/11620/">Rome Odunze</a></td><td>WR23</td><td>CHI</td><td>4,018</td></tr>
+<tr><td>70</td><td><a href="p/8131/">Isaiah Likely</a></td><td>TE6</td><td>NYG</td><td>4,003</td></tr>
+<tr><td>71</td><td><a href="p/12512/">Quinshon Judkins</a></td><td>RB18</td><td>CLE</td><td>4,002</td></tr>
+<tr><td>72</td><td><a href="p/9224/">Chase Brown</a></td><td>RB19</td><td>CIN</td><td>3,996</td></tr>
+<tr><td>73</td><td><a href="p/11635/">Ladd McConkey</a></td><td>WR24</td><td>LAC</td><td>3,954</td></tr>
+<tr><td>74</td><td><a href="p/pick-2028-1/">2028 1st</a></td><td>Pick</td><td></td><td>3,945</td></tr>
+<tr><td>75</td><td><a href="p/13298/">KC Concepcion Jr.</a></td><td>WR25</td><td>CLE</td><td>3,905</td></tr>
+<tr><td>76</td><td><a href="p/8155/">Breece Hall</a></td><td>RB20</td><td>NYJ</td><td>3,869</td></tr>
+<tr><td>77</td><td><a href="p/6790/">D&#x27;Andre Swift</a></td><td>RB21</td><td>CHI</td><td>3,833</td></tr>
+<tr><td>78</td><td><a href="p/10859/">Sam LaPorta</a></td><td>TE7</td><td>DET</td><td>3,817</td></tr>
+<tr><td>79</td><td><a href="p/9484/">Tucker Kraft</a></td><td>TE8</td><td>GB</td><td>3,815</td></tr>
+<tr><td>80</td><td><a href="p/12514/">Emeka Egbuka</a></td><td>WR26</td><td>TB</td><td>3,786</td></tr>
+<tr><td>81</td><td><a href="p/13294/">Makai Lemon</a></td><td>WR27</td><td>PHI</td><td>3,769</td></tr>
+<tr><td>82</td><td><a href="p/13346/">Denzel Boston</a></td><td>WR28</td><td>CLE</td><td>3,752</td></tr>
+<tr><td>83</td><td><a href="p/8148/">Jameson Williams</a></td><td>WR29</td><td>DET</td><td>3,710</td></tr>
+<tr><td>84</td><td><a href="p/8228/">Jaylen Warren</a></td><td>RB22</td><td>PIT</td><td>3,704</td></tr>
+<tr><td>85</td><td><a href="p/10229/">Rashee Rice</a></td><td>WR30</td><td>KC</td><td>3,703</td></tr>
+<tr><td>86</td><td><a href="p/4217/">George Kittle</a></td><td>TE9</td><td>SF</td><td>3,689</td></tr>
+<tr><td>87</td><td><a href="p/9753/">Zach Charbonnet</a></td><td>RB23</td><td>SEA</td><td>3,672</td></tr>
+<tr><td>88</td><td><a href="p/11586/">Blake Corum</a></td><td>RB24</td><td>LAR</td><td>3,654</td></tr>
+<tr><td>89</td><td><a href="p/pick-2029-1/">2029 1st</a></td><td>Pick</td><td></td><td>3,570</td></tr>
+<tr><td>90</td><td><a href="p/13337/">Emmett Johnson</a></td><td>RB25</td><td>KC</td><td>3,537</td></tr>
+<tr><td>91</td><td><a href="p/7543/">Travis Etienne Jr.</a></td><td>RB26</td><td>NO</td><td>3,530</td></tr>
+<tr><td>92</td><td><a href="p/13286/">Jadarian Price</a></td><td>RB27</td><td>SEA</td><td>3,506</td></tr>
+<tr><td>93</td><td><a href="p/4866/">Saquon Barkley</a></td><td>RB28</td><td>PHI</td><td>3,465</td></tr>
+<tr><td>94</td><td><a href="p/3198/">Derrick Henry</a></td><td>RB29</td><td>BAL</td><td>3,450</td></tr>
+<tr><td>95</td><td><a href="p/11646/">Jalen Coker</a></td><td>WR31</td><td>CAR</td><td>3,446</td></tr>
+<tr><td>96</td><td><a href="p/9500/">Josh Downs</a></td><td>WR32</td><td>KC</td><td>3,439</td></tr>
+<tr><td>97</td><td><a href="p/5859/">A.J. Brown</a></td><td>WR33</td><td>NE</td><td>3,414</td></tr>
+<tr><td>98</td><td><a href="p/12495/">Ollie Gordon II</a></td><td>RB30</td><td>MIA</td><td>3,384</td></tr>
+<tr><td>99</td><td><a href="p/5850/">Josh Jacobs</a></td><td>RB31</td><td>GB</td><td>3,379</td></tr>
+<tr><td>100</td><td><a href="p/9480/">Brenton Strange</a></td><td>TE10</td><td>JAX</td><td>3,309</td></tr>
+<tr><td>101</td><td><a href="p/12524/">Shedeur Sanders</a></td><td>QB22</td><td>CLE</td><td>3,305</td></tr>
+<tr><td>102</td><td><a href="p/7526/">Jaylen Waddle</a></td><td>WR34</td><td>DEN</td><td>3,299</td></tr>
+<tr><td>103</td><td><a href="p/13274/">Germie Bernard</a></td><td>WR35</td><td>PIT</td><td>3,290</td></tr>
+<tr><td>104</td><td><a href="p/4983/">DJ Moore</a></td><td>WR36</td><td>BUF</td><td>3,289</td></tr>
+<tr><td>105</td><td><a href="p/13330/">Kenyon Sadiq</a></td><td>TE11</td><td>NYJ</td><td>3,273</td></tr>
+<tr><td>106</td><td><a href="p/7611/">Rhamondre Stevenson</a></td><td>RB32</td><td>NE</td><td>3,242</td></tr>
+<tr><td>107</td><td><a href="p/12492/">Pat Bryant</a></td><td>WR37</td><td>DEN</td><td>3,212</td></tr>
+<tr><td>108</td><td><a href="p/5967/">Tony Pollard</a></td><td>RB33</td><td>TEN</td><td>3,206</td></tr>
+<tr><td>109</td><td><a href="p/4892/">Baker Mayfield</a></td><td>QB23</td><td>TB</td><td>3,200</td></tr>
+<tr><td>110</td><td><a href="p/421/">Matthew Stafford</a></td><td>QB24</td><td>LAR</td><td>3,192</td></tr>
+<tr><td>111</td><td><a href="p/12489/">RJ Harvey</a></td><td>RB34</td><td>DEN</td><td>3,180</td></tr>
+<tr><td>112</td><td><a href="p/2133/">Davante Adams</a></td><td>WR38</td><td>LAR</td><td>3,162</td></tr>
+<tr><td>113</td><td><a href="p/pick-2027-2-early/">2027 Early 2nd</a></td><td>Pick</td><td></td><td>3,138</td></tr>
+<tr><td>114</td><td><a href="p/5892/">David Montgomery</a></td><td>RB35</td><td>HOU</td><td>3,117</td></tr>
+<tr><td>115</td><td><a href="p/4943/">Sam Darnold</a></td><td>QB25</td><td>SEA</td><td>3,112</td></tr>
+<tr><td>116</td><td><a href="p/10232/">Michael Wilson</a></td><td>WR39</td><td>ARI</td><td>3,111</td></tr>
+<tr><td>117</td><td><a href="p/10236/">Dalton Kincaid</a></td><td>TE12</td><td>BUF</td><td>3,107</td></tr>
+<tr><td>118</td><td><a href="p/pick-2027-2-mid/">2027 Mid 2nd</a></td><td>Pick</td><td></td><td>3,107</td></tr>
+<tr><td>119</td><td><a href="p/5849/">Kyler Murray</a></td><td>QB26</td><td>MIN</td><td>3,089</td></tr>
+<tr><td>120</td><td><a href="p/11559/">Michael Penix Jr.</a></td><td>QB27</td><td>ATL</td><td>3,086</td></tr>
+<tr><td>121</td><td><a href="p/12529/">TreVeyon Henderson</a></td><td>RB36</td><td>NE</td><td>3,086</td></tr>
+<tr><td>122</td><td><a href="p/8142/">Alec Pierce</a></td><td>WR40</td><td>IND</td><td>3,082</td></tr>
+<tr><td>123</td><td><a href="p/pick-2027-2-late/">2027 Late 2nd</a></td><td>Pick</td><td></td><td>3,076</td></tr>
+<tr><td>124</td><td><a href="p/13296/">Caleb Douglas</a></td><td>WR41</td><td>MIA</td><td>3,064</td></tr>
+<tr><td>125</td><td><a href="p/2216/">Mike Evans</a></td><td>WR42</td><td>SF</td><td>3,063</td></tr>
+<tr><td>126</td><td><a href="p/9229/">Anthony Richardson Sr.</a></td><td>QB28</td><td>IND</td><td>3,059</td></tr>
+<tr><td>127</td><td><a href="p/13276/">Omar Cooper Jr.</a></td><td>WR43</td><td>NYJ</td><td>3,042</td></tr>
+<tr><td>128</td><td><a href="p/13301/">Antonio Williams</a></td><td>WR44</td><td>WAS</td><td>3,041</td></tr>
+<tr><td>129</td><td><a href="p/11565/">J.J. McCarthy</a></td><td>QB29</td><td>NYG</td><td>3,036</td></tr>
+<tr><td>130</td><td><a href="p/11628/">Marvin Harrison Jr.</a></td><td>WR45</td><td>HOU</td><td>3,031</td></tr>
+<tr><td>131</td><td><a href="p/12534/">Kyle Monangai</a></td><td>RB37</td><td>CHI</td><td>2,988</td></tr>
+<tr><td>132</td><td><a href="p/11576/">Braelon Allen</a></td><td>RB38</td><td>NYJ</td><td>2,980</td></tr>
+<tr><td>133</td><td><a href="p/11631/">Brian Thomas Jr.</a></td><td>WR46</td><td>JAX</td><td>2,948</td></tr>
+<tr><td>134</td><td><a href="p/4017/">Deshaun Watson</a></td><td>QB30</td><td>CLE</td><td>2,909</td></tr>
+<tr><td>135</td><td><a href="p/7553/">Kyle Pitts Sr.</a></td><td>TE13</td><td>ATL</td><td>2,907</td></tr>
+<tr><td>136</td><td><a href="p/1166/">Kirk Cousins</a></td><td>QB31</td><td>MIN</td><td>2,900</td></tr>
+<tr><td>137</td><td><a href="p/12487/">Terrance Ferguson</a></td><td>TE14</td><td>LAR</td><td>2,891</td></tr>
+<tr><td>138</td><td><a href="p/8161/">Malik Willis</a></td><td>QB32</td><td>MIA</td><td>2,889</td></tr>
+<tr><td>139</td><td><a href="p/5844/">T.J. Hockenson</a></td><td>TE15</td><td>MIN</td><td>2,885</td></tr>
+<tr><td>140</td><td><a href="p/9756/">Jordan Addison</a></td><td>WR47</td><td>MIN</td><td>2,849</td></tr>
+<tr><td>141</td><td><a href="p/13305/">Mike Washington Jr.</a></td><td>RB39</td><td>LV</td><td>2,845</td></tr>
+<tr><td>142</td><td><a href="p/13417/">De&#x27;Zhaun Stribling</a></td><td>WR48</td><td>SF</td><td>2,838</td></tr>
+<tr><td>143</td><td><a href="p/pick-2028-2/">2028 2nd</a></td><td>Pick</td><td></td><td>2,832</td></tr>
+<tr><td>143</td><td><a href="p/pick-2029-2/">2029 2nd</a></td><td>Pick</td><td></td><td>2,832</td></tr>
+<tr><td>145</td><td><a href="p/2449/">Stefon Diggs</a></td><td>WR49</td><td>WAS</td><td>2,831</td></tr>
+<tr><td>146</td><td><a href="p/5846/">DK Metcalf</a></td><td>WR50</td><td>PIT</td><td>2,819</td></tr>
+<tr><td>147</td><td><a href="p/12530/">Travis Hunter</a></td><td>WR51</td><td>JAX</td><td>2,818</td></tr>
+<tr><td>148</td><td><a href="p/5927/">Terry McLaurin</a></td><td>WR52</td><td>WAS</td><td>2,805</td></tr>
+<tr><td>149</td><td><a href="p/13285/">Malachi Fields</a></td><td>WR53</td><td>NYG</td><td>2,802</td></tr>
+<tr><td>150</td><td><a href="p/13414/">Kaelon Black</a></td><td>RB40</td><td>SF</td><td>2,798</td></tr>
+</tbody></table>
+<p>This is the plain copy of the front page. With JavaScript on, the full site shows every player and pick, the other league formats, the trade calculator and the charts.</p>
+</div></noscript>
+  </body>
+</html>
